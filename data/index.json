@@ -1,9 +1,19 @@
 {
   "version": 1,
-  "courses": [],
+  "courses": [
+    {
+      "id": "mxg3ccqga6weu",
+      "name": "Multi Media",
+      "code": "MM",
+      "semester": null,
+      "sks": null,
+      "dosen": "Suhendri, S.Kom., M.Kom",
+      "color": "#f6c453"
+    }
+  ],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:12:31.222Z"
+  "updatedAt": "2026-12-09T12:15:01.243Z"
 }
