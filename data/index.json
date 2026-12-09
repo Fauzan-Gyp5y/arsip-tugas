@@ -9,11 +9,20 @@
       "sks": null,
       "dosen": "Suhendri, S.Kom., M.Kom",
       "color": "#f6c453"
+    },
+    {
+      "id": "mxg3d4cu0zbjp",
+      "name": "Pengantar Teknologi Informasi & Komunikasi",
+      "code": "PTIK",
+      "semester": null,
+      "sks": 2,
+      "dosen": "Suhendri, S.Kom., M.Kom",
+      "color": "#f6c453"
     }
   ],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:15:01.243Z"
+  "updatedAt": "2026-12-09T12:15:37.041Z"
 }
