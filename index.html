@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Tugas Kuliah · Fauzan Tri Susetyo</title>
+  <meta name="description" content="Arsip pribadi file tugas kuliah Fauzan Tri Susetyo — Politeknik Jatiluhur." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0d14" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.png" alt="Logo Politeknik Jatiluhur" />
+        <div>
+          <strong>Arsip Tugas</strong>
+          <span>Politeknik Jatiluhur</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="status-pill" id="statusPill" title="Status penyimpanan">
+          <span class="dot"></span><span id="statusText">Memuat…</span>
+        </button>
+        <button class="icon-btn" id="btnSync" title="Muat ulang data" data-icon="refresh"></button>
+        <button class="icon-btn" id="btnSettings" title="Pengaturan" data-icon="settings"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <article class="card profile reveal">
+        <div class="photo-wrap">
+          <div class="photo-ring"></div>
+          <img src="assets/foto.jpeg" alt="Foto Fauzan Tri Susetyo" class="photo" />
+          <span class="verified" title="Pemilik arsip" data-icon="check"></span>
+        </div>
+        <div class="profile-info">
+          <p class="eyebrow">Mahasiswa</p>
+          <h1 class="name">Fauzan Tri Susetyo</h1>
+          <div class="id-list">
+            <div class="id-row">
+              <span class="id-label">NAMA</span>
+              <span class="id-value">Fauzan Tri Susetyo</span>
+            </div>
+            <div class="id-row">
+              <span class="id-label">NIM</span>
+              <span class="id-value mono" id="nimValue">202657308220</span>
+              <button class="mini-btn" id="copyNim" title="Salin NIM" data-icon="copy"></button>
+            </div>
+            <div class="id-row">
+              <span class="id-label">KAMPUS</span>
+              <span class="id-value campus"><img src="assets/logo.png" alt="" />POLITEKNIK JATILUHUR</span>
+            </div>
+            <div class="id-row">
+              <span class="id-label">PRODI</span>
+              <span class="id-value">Teknik Rekayasa Informatika Industri</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card clock-card reveal">
+        <div class="clock-head">
+          <p class="greeting" id="greeting">Selamat datang, Fauzan</p>
+          <span class="tz-pill" id="tzLabel">WIB</span>
+        </div>
+        <div class="clock-body">
+          <div class="digital">
+            <div class="unit"><span class="num" id="hh">00</span><span class="lbl">Jam</span></div>
+            <span class="colon">:</span>
+            <div class="unit"><span class="num" id="mm">00</span><span class="lbl">Menit</span></div>
+            <span class="colon">:</span>
+            <div class="unit"><span class="num accent" id="ss">00</span><span class="lbl">Detik</span></div>
+          </div>
+          <svg class="analog" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradHand" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6c453" />
+                <stop offset="1" stop-color="#ef4b3f" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="94" class="face" />
+            <g id="ticks"></g>
+            <line id="handH" x1="100" y1="100" x2="100" y2="55" class="hand-h" />
+            <line id="handM" x1="100" y1="100" x2="100" y2="34" class="hand-m" />
+            <line id="handS" x1="100" y1="114" x2="100" y2="22" class="hand-s" />
+            <circle cx="100" cy="100" r="5" class="pin" />
+          </svg>
+        </div>
+        <div class="date-grid">
+          <div class="date-cell"><span class="lbl">Hari</span><strong id="dHari">-</strong></div>
+          <div class="date-cell"><span class="lbl">Tanggal</span><strong id="dTgl">-</strong></div>
+          <div class="date-cell"><span class="lbl">Bulan</span><strong id="dBulan">-</strong></div>
+          <div class="date-cell"><span class="lbl">Tahun</span><strong id="dTahun">-</strong></div>
+        </div>
+        <p class="full-date" id="fullDate">-</p>
+      </article>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats reveal">
+      <div class="stat"><span class="stat-ico" data-icon="file"></span><div><strong id="stFiles">0</strong><span>Total File</span></div></div>
+      <div class="stat"><span class="stat-ico" data-icon="book"></span><div><strong id="stCourses">0</strong><span>Mata Kuliah</span></div></div>
+      <div class="stat"><span class="stat-ico" data-icon="database"></span><div><strong id="stSize">0 B</strong><span>Total Ukuran</span></div></div>
+      <div class="stat"><span class="stat-ico" data-icon="clock"></span><div><strong id="stLast">-</strong><span>Upload Terakhir</span></div></div>
+    </section>
+
+    <!-- MATA KULIAH -->
+    <section class="section reveal" id="secCourses">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Daftar</p>
+          <h2>Mata Kuliah</h2>
+        </div>
+        <button class="btn btn-primary" id="btnAddCourse"><span data-icon="plus"></span>Tambah Mata Kuliah</button>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section class="section reveal" id="secUpload">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Simpan</p>
+          <h2>Upload Tugas</h2>
+        </div>
+      </div>
+      <div class="card upload-card">
+        <form id="uploadForm" class="upload-grid" autocomplete="off">
+          <div class="fields">
+            <label class="field">
+              <span>Mata Kuliah <em>*</em></span>
+              <select id="fCourse" required></select>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Jenis Tugas</span>
+                <select id="fJenis">
+                  <option>Tugas</option>
+                  <option>Laporan</option>
+                  <option>Praktikum</option>
+                  <option>Makalah</option>
+                  <option>Presentasi</option>
+                  <option>Kuis</option>
+                  <option>UTS</option>
+                  <option>UAS</option>
+                  <option>Proyek</option>
+                  <option>Jurnal</option>
+                  <option>Materi</option>
+                  <option>Lainnya</option>
+                </select>
+              </label>
+              <label class="field small">
+                <span>Pertemuan / No.</span>
+                <input type="number" id="fNo" min="0" max="99" placeholder="01" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Judul / Topik</span>
+              <input type="text" id="fJudul" maxlength="80" placeholder="contoh: Membuat Form Login" />
+            </label>
+            <label class="field">
+              <span>Catatan <small>(opsional)</small></span>
+              <textarea id="fCatatan" rows="2" maxlength="300" placeholder="contoh: dikumpulkan lewat e-learning, nilai 90"></textarea>
+            </label>
+          </div>
+
+          <div class="drop-side">
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="fFile" multiple hidden />
+              <span class="drop-ico" data-icon="upload"></span>
+              <strong>Tarik & lepas file di sini</strong>
+              <span>atau klik untuk memilih file (bisa lebih dari satu)</span>
+              <small>PDF, DOCX, PPTX, XLSX, ZIP, gambar, kode, dll · maks 50 MB / file</small>
+            </label>
+            <ul class="pending-list" id="pendingList"></ul>
+
+            <div class="name-preview">
+              <div class="np-head">
+                <span>Nama file otomatis</span>
+                <label class="switch"><input type="checkbox" id="fManual" /><i></i>Edit manual</label>
+              </div>
+              <input type="text" id="fName" class="mono" readonly />
+              <small id="nameHint">Format: <code id="tplShow"></code></small>
+            </div>
+
+            <div class="progress" id="progress" hidden><div class="bar" id="progressBar"></div><span id="progressText"></span></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="btnUpload"><span data-icon="cloud"></span>Simpan ke Arsip</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ARSIP -->
+    <section class="section reveal" id="secFiles">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Arsip</p>
+          <h2>File Tugas <span class="count" id="fileCount">0</span></h2>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span data-icon="search"></span><input type="search" id="qSearch" placeholder="Cari nama file, judul, catatan…" /></label>
+        <select id="qCourse"><option value="">Semua mata kuliah</option></select>
+        <select id="qJenis"><option value="">Semua jenis</option></select>
+        <select id="qSort">
+          <option value="new">Terbaru</option>
+          <option value="old">Terlama</option>
+          <option value="name">Nama A–Z</option>
+          <option value="size">Ukuran terbesar</option>
+        </select>
+      </div>
+      <div class="file-list" id="fileList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <img src="assets/logo.png" alt="" />
+      <p>© <span id="year">2026</span> <strong>Fauzan Tri Susetyo</strong> · NIM 202657308220 · Politeknik Jatiluhur</p>
+      <p class="muted">Arsip pribadi tugas kuliah — dibuat dengan ❤ dan kopi.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: MATA KULIAH -->
+  <dialog class="modal" id="courseModal">
+    <form method="dialog" id="courseForm" class="modal-box">
+      <div class="modal-head"><h3 id="courseModalTitle">Tambah Mata Kuliah</h3><button type="button" class="icon-btn" data-close data-icon="x"></button></div>
+      <label class="field"><span>Nama Mata Kuliah <em>*</em></span><input id="cName" required maxlength="60" placeholder="contoh: Pemrograman Web" /></label>
+      <div class="suggest" id="courseSuggest"></div>
+      <div class="field-row">
+        <label class="field"><span>Kode / Singkatan</span><input id="cCode" maxlength="16" placeholder="contoh: PWEB" /></label>
+        <label class="field small"><span>Semester</span><input id="cSem" type="number" min="1" max="14" placeholder="1" /></label>
+        <label class="field small"><span>SKS</span><input id="cSks" type="number" min="0" max="8" placeholder="3" /></label>
+      </div>
+      <label class="field"><span>Dosen Pengampu</span><input id="cDosen" maxlength="60" placeholder="contoh: Bpk. Budi, S.Kom., M.T." /></label>
+      <div class="field"><span>Warna</span><div class="colors" id="cColors"></div></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger-ghost" id="btnDelCourse" hidden><span data-icon="trash"></span>Hapus</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" value="ok"><span data-icon="check"></span>Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: PENGATURAN -->
+  <dialog class="modal modal-wide" id="settingsModal">
+    <form method="dialog" id="settingsForm" class="modal-box">
+      <div class="modal-head"><h3>Pengaturan</h3><button type="button" class="icon-btn" data-close data-icon="x"></button></div>
+
+      <div class="tabs">
+        <label class="tab"><input type="radio" name="mode" value="local" /><span><b data-icon="monitor"></b>Mode Lokal<small>Tersimpan di browser ini saja</small></span></label>
+        <label class="tab"><input type="radio" name="mode" value="github" /><span><b data-icon="cloud"></b>Mode GitHub (Online)<small>Bisa dibuka dari HP & laptop mana saja</small></span></label>
+      </div>
+
+      <div id="ghFields" class="gh-fields">
+        <div class="note">
+          <span data-icon="info"></span>
+          <p>File disimpan di repo GitHub <b>PRIVATE</b> milikmu. Hanya perangkat yang punya token bisa melihat & upload. Lihat panduan di <code>README.md</code>.</p>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Username GitHub</span><input id="sOwner" placeholder="contoh: fauzantrisusetyo" /></label>
+          <label class="field"><span>Repo Penyimpanan (private)</span><input id="sRepo" placeholder="contoh: data-tugas" /></label>
+          <label class="field small"><span>Branch</span><input id="sBranch" placeholder="main" /></label>
+        </div>
+        <label class="field"><span>Personal Access Token</span>
+          <div class="pw-wrap"><input id="sToken" type="password" placeholder="github_pat_xxxxxxxx" /><button type="button" class="mini-btn" id="toggleToken" data-icon="eye"></button></div>
+        </label>
+        <button type="button" class="btn btn-ghost" id="btnTestGh"><span data-icon="plug"></span>Tes Koneksi</button>
+        <span id="testResult" class="test-result"></span>
+      </div>
+
+      <label class="field"><span>Format Nama File</span><input id="sTemplate" class="mono" /></label>
+      <p class="hint">Kode yang bisa dipakai: <code>{matkul}</code> <code>{kode}</code> <code>{jenis}</code> <code>{no}</code> <code>{judul}</code> <code>{nama}</code> <code>{nim}</code> <code>{tanggal}</code> <code>{semester}</code></p>
+
+      <div class="field"><span>Cadangan Data</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btnExport"><span data-icon="download"></span>Ekspor daftar (JSON)</button>
+          <button type="button" class="btn btn-ghost" id="btnLock"><span data-icon="lock"></span>Hapus token dari perangkat ini</button>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" value="ok"><span data-icon="check"></span>Simpan Pengaturan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: PREVIEW -->
+  <dialog class="modal modal-preview" id="previewModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="pvTitle" class="mono">Preview</h3><button type="button" class="icon-btn" data-close data-icon="x"></button></div>
+      <div class="pv-meta" id="pvMeta"></div>
+      <div class="pv-body" id="pvBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger-ghost" id="pvDelete"><span data-icon="trash"></span>Hapus</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-primary" id="pvDownload"><span data-icon="download"></span>Download</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: KONFIRMASI -->
+  <dialog class="modal" id="confirmModal">
+    <form method="dialog" class="modal-box">
+      <div class="modal-head"><h3 id="cfTitle">Yakin?</h3></div>
+      <p id="cfText" class="cf-text"></p>
+      <div class="modal-foot">
+        <span class="spacer"></span>
+        <button value="no" class="btn btn-ghost">Batal</button>
+        <button value="yes" class="btn btn-danger"><span data-icon="trash"></span>Ya, hapus</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
