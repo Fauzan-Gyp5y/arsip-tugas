@@ -74,9 +74,25 @@
       "color": "#a3e635"
     }
   ],
-  "files": [],
+  "files": [
+    {
+      "id": "mxg3lj18oh4k1",
+      "courseId": "mxg3d4cu0zbjp",
+      "name": "Pengantar-Teknologi-Informasi-dan-Komunikasi_UTS-07_UTS-Tulis-jawaban-soal_202657308220.pdf",
+      "path": "files/pengantar-teknologi-informasi-dan-komunikasi/Pengantar-Teknologi-Informasi-dan-Komunikasi_UTS-07_UTS-Tulis-jawaban-soal_202657308220.pdf",
+      "sha": "eedcaa8cef9ea2edd5682f9c834a6e6b57197454",
+      "size": 5477982,
+      "type": "application/pdf",
+      "originalName": "Jawaban_No_1_sampai_10_Fauzan_Tri_Susetyo_HD.pdf",
+      "jenis": "UTS",
+      "no": "07",
+      "judul": "UTS Tulis jawaban soal",
+      "catatan": "",
+      "uploadedAt": "2026-12-09T12:22:09.308Z"
+    }
+  ],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:18:38.282Z"
+  "updatedAt": "2026-12-09T12:22:09.308Z"
 }
