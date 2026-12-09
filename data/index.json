@@ -45,11 +45,20 @@
       "sks": null,
       "dosen": "Ainul Rhozy Ichwanto, S.Kom., M.Kom",
       "color": "#e85d9b"
+    },
+    {
+      "id": "mxg3fwlbxkf3s",
+      "name": "Sistem Operasi",
+      "code": "SO",
+      "semester": null,
+      "sks": 3,
+      "dosen": "Ainul Rhozy Ichwanto, S.Kom., M.Kom",
+      "color": "#e85d9b"
     }
   ],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:17:16.089Z"
+  "updatedAt": "2026-12-09T12:17:46.948Z"
 }
