@@ -18,11 +18,20 @@
       "sks": 2,
       "dosen": "Suhendri, S.Kom., M.Kom",
       "color": "#f6c453"
+    },
+    {
+      "id": "mxg3drt2z7dvr",
+      "name": "Pendidikan Agama",
+      "code": "PA",
+      "semester": null,
+      "sks": 2,
+      "dosen": "Vina Prabaningtyas, S.Pd., M.Pd",
+      "color": "#f08a3c"
     }
   ],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:15:37.041Z"
+  "updatedAt": "2026-12-09T12:16:07.433Z"
 }
