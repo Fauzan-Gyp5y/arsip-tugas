@@ -1,19 +1,9 @@
 {
   "version": 1,
-  "courses": [
-    {
-      "id": "mxg2dzf5abrhf",
-      "name": "asdadasd",
-      "code": "ASD",
-      "semester": null,
-      "sks": null,
-      "dosen": "",
-      "color": "#f6c453"
-    }
-  ],
+  "courses": [],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T11:48:17.684Z"
+  "updatedAt": "2026-12-09T12:12:31.222Z"
 }
