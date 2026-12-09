@@ -54,11 +54,20 @@
       "sks": 3,
       "dosen": "Ainul Rhozy Ichwanto, S.Kom., M.Kom",
       "color": "#e85d9b"
+    },
+    {
+      "id": "mxg3girzfxiyv",
+      "name": "Pancasila",
+      "code": "PAN",
+      "semester": null,
+      "sks": 2,
+      "dosen": "Zefanya Christiady Nugroho, S.Sos., MA",
+      "color": "#38bdf8"
     }
   ],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:17:46.948Z"
+  "updatedAt": "2026-12-09T12:18:15.698Z"
 }
