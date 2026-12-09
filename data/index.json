@@ -63,11 +63,20 @@
       "sks": 2,
       "dosen": "Zefanya Christiady Nugroho, S.Sos., MA",
       "color": "#38bdf8"
+    },
+    {
+      "id": "mxg3h07ald6mg",
+      "name": "Matematika Diskrit",
+      "code": "MTK",
+      "semester": null,
+      "sks": null,
+      "dosen": "Dr. Robert Edy Sudarwan",
+      "color": "#a3e635"
     }
   ],
   "files": [],
   "settings": {
     "template": "{matkul}_{jenis}-{no}_{judul}_{nim}"
   },
-  "updatedAt": "2026-12-09T12:18:15.698Z"
+  "updatedAt": "2026-12-09T12:18:38.282Z"
 }
