@@ -1380,9 +1380,6 @@ async function saveSettings(ev) {
   state.index.settings = { ...(state.index.settings || {}), template: tpl };
   $('#settingsModal').close();
   updateNamePreview(); toast('Pengaturan disimpan.');
-}).test();
-    out.className = 'test-result ok'; out.textContent = `✓ Terhubung ke ${j.full_name} (${j.private ? 'private 🔒' : 'PUBLIC — sebaiknya ubah ke private!'})`;
-  } catch (e) { out.className = 'test-result err'; out.textContent = '✗ ' + e.message; }
 }
 
 /* =========================================================
@@ -1441,8 +1438,7 @@ function bind() {
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state.index, null, 2)], { type: 'application/json' }));
     a.download = `arsip-tugas-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   };
-  $('#btnLock').onclick = async () => { await sb.auth.signOut(); location.reload(); }; saveCfg(); $('#settingsModal').close(); await loadData(); toast('Token dihapus dari perangkat ini.');
-  };
+  $('#btnLock').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
   // Shortcut: Ctrl+K cari
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#qSearch').focus(); } });
