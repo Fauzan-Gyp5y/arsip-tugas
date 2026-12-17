@@ -806,6 +806,32 @@ input[readonly] { color: var(--gold); }
     </form>
   </dialog>
 
+  <!-- MODAL: EDIT FILE (UPDATE CRUD) -->
+  <dialog class="modal" id="fileEditModal">
+    <form method="dialog" id="fileEditForm" class="modal-box">
+      <div class="modal-head"><h3>Edit Info File</h3><button type="button" class="icon-btn" data-close data-icon="x"></button></div>
+      <label class="field"><span>Nama File <em>*</em></span><input id="efName" class="mono" required maxlength="120" /></label>
+      <label class="field"><span>Mata Kuliah <em>*</em></span><select id="efCourse" required></select></label>
+      <div class="field-row">
+        <label class="field"><span>Jenis Tugas</span>
+          <select id="efJenis">
+            <option>Tugas</option><option>Laporan</option><option>Praktikum</option><option>Makalah</option>
+            <option>Presentasi</option><option>Kuis</option><option>UTS</option><option>UAS</option>
+            <option>Proyek</option><option>Jurnal</option><option>Materi</option><option>Lainnya</option>
+          </select>
+        </label>
+        <label class="field small"><span>Pertemuan / No.</span><input type="number" id="efNo" min="0" max="99" /></label>
+      </div>
+      <label class="field"><span>Judul / Topik</span><input id="efJudul" maxlength="80" /></label>
+      <label class="field"><span>Catatan</span><textarea id="efCatatan" rows="2" maxlength="300"></textarea></label>
+      <div class="modal-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary"><span data-icon="check"></span>Simpan Perubahan</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- MODAL: PREVIEW -->
   <dialog class="modal modal-preview" id="previewModal">
     <div class="modal-box">
@@ -1162,6 +1188,7 @@ function renderFiles() {
       <div class="file-size">${fmtSize(f.size)}</div>
       <div class="file-actions">
         <button class="icon-btn" data-act="view" title="Lihat">${icon('eye')}</button>
+        <button class="icon-btn" data-act="edit" title="Edit info file">${icon('edit')}</button>
         <button class="icon-btn" data-act="dl" title="Download">${icon('download')}</button>
         <button class="icon-btn" data-act="copy" title="Salin nama file">${icon('copy')}</button>
         <button class="icon-btn del" data-act="del" title="Hapus">${icon('trash')}</button>
@@ -1310,6 +1337,43 @@ async function deleteFile(f) {
     return true;
   } catch (e) { toast('Gagal menghapus: ' + e.message, 'err'); return false; }
 }
+
+let editingFileId = null;
+function openFileEdit(f) {
+  editingFileId = f.id;
+  const cs = [...state.index.courses].sort((a, b) => a.name.localeCompare(b.name));
+  $('#efCourse').innerHTML = cs.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('#efName').value = f.name;
+  $('#efCourse').value = f.courseId;
+  $('#efJenis').value = f.jenis || 'Tugas';
+  $('#efNo').value = f.no ? parseInt(f.no, 10) : '';
+  $('#efJudul').value = f.judul || '';
+  $('#efCatatan').value = f.catatan || '';
+  $('#fileEditModal').showModal();
+}
+async function saveFileEdit(ev) {
+  ev.preventDefault();
+  const f = state.index.files.find((x) => x.id === editingFileId);
+  if (!f) return;
+  const patch = {
+    name: $('#efName').value.trim() || f.name,
+    course_id: $('#efCourse').value,
+    jenis: $('#efJenis').value,
+    no: $('#efNo').value ? pad($('#efNo').value) : '',
+    judul: $('#efJudul').value.trim(),
+    catatan: $('#efCatatan').value.trim(),
+  };
+  try {
+    const { error } = await sb.from('files').update(patch).eq('id', f.id).eq('user_id', currentUser.id);
+    if (error) throw error;
+    f.name = patch.name; f.courseId = patch.course_id; f.jenis = patch.jenis;
+    f.no = patch.no; f.judul = patch.judul; f.catatan = patch.catatan;
+    $('#fileEditModal').close();
+    renderAll();
+    toast('Info file diperbarui ✓');
+  } catch (e) { toast('Gagal update: ' + e.message, 'err'); }
+}
+
 let pvUrl = null;
 async function previewFile(f) {
   const m = $('#previewModal'); const body = $('#pvBody'); const c = courseById(f.courseId);
@@ -1410,6 +1474,7 @@ function bind() {
   $('#btnSettings').onclick = openSettings; $('#statusPill').onclick = openSettings;
   $('#btnAddCourse').onclick = () => openCourseModal();
   $('#courseForm').onsubmit = saveCourse;
+  $('#fileEditForm').onsubmit = saveFileEdit;
   $('#btnDelCourse').onclick = deleteCourse;
   $('#cColors').onclick = (e) => { const b = e.target.closest('[data-color]'); if (!b) return; pickedColor = b.dataset.color; $('#cColors').querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); };
   $('#courseSuggest').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('#cName').value = b.textContent; $('#cCode').focus(); } };
@@ -1445,7 +1510,7 @@ function bind() {
   $('#fileList').onclick = (e) => {
     const a = e.target.closest('[data-act]'); if (!a) return;
     const f = state.index.files.find((x) => x.id === a.closest('.file').dataset.id); if (!f) return;
-    ({ view: previewFile, dl: downloadFile, del: deleteFile, copy: (x) => navigator.clipboard.writeText(x.name).then(() => toast('Nama file disalin.')) })[a.dataset.act](f);
+    ({ view: previewFile, edit: openFileEdit, dl: downloadFile, del: deleteFile, copy: (x) => navigator.clipboard.writeText(x.name).then(() => toast('Nama file disalin.')) })[a.dataset.act](f);
   };
 
   // Pengaturan
@@ -1626,3 +1691,4 @@ initAuth();
 </script>
 </body>
 </html>
+
