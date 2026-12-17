@@ -13,10 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --bg: #0b0d14;
-  --bg-2: #11141e;
-  --card: rgba(22, 26, 38, 0.62);
-  --card-solid: #161a26;
+  --bg: #0F172A;
+  --bg-2: #0B1120;
+  --card: rgba(30, 41, 59, 0.72);
+  --card-solid: #1E293B;
   --line: rgba(255, 255, 255, 0.08);
   --line-2: rgba(255, 255, 255, 0.14);
   --text: #eef0f6;
@@ -55,7 +55,7 @@ code { background: rgba(255,255,255,.06); padding: 1px 6px; border-radius: 6px; 
 svg.i { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Background ---------- */
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(1200px 600px at 50% -10%, #1a1f30 0%, var(--bg) 60%); }
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(1200px 600px at 50% -10%, #1E293B 0%, #0F172A 65%); }
 .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; animation: float 22s ease-in-out infinite; }
 .orb-1 { width: 520px; height: 520px; background: #ef4b3f; top: -160px; left: -140px; }
 .orb-2 { width: 460px; height: 460px; background: #f6c453; top: 30%; right: -180px; opacity: .2; animation-delay: -7s; }
@@ -83,7 +83,7 @@ svg.i { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: n
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Layout ---------- */
-.container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 60px; }
+.container { max-width: 1220px; margin: 0 auto; padding: 40px 28px 72px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(16px); box-shadow: var(--shadow); position: relative; }
 .card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(160deg, rgba(246,196,83,.35), transparent 40%, transparent 70%, rgba(239,75,63,.25)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
 .eyebrow { font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
@@ -155,7 +155,7 @@ svg.i { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: n
 .stat span:not(.stat-ico) { font-size: .78rem; color: var(--muted); }
 
 /* ---------- Sections ---------- */
-.section { margin-top: 48px; }
+.section { margin-top: 56px; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .section-head h2 { font-family: var(--serif); font-size: 1.9rem; display: flex; align-items: center; gap: 12px; }
 .count { font-family: var(--sans); font-size: .85rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--muted); }
@@ -466,6 +466,46 @@ input[readonly] { color: var(--gold); }
 .photo-edit svg { width: 16px; height: 16px; }
 .photo[hidden], .avatar-fallback[hidden] { display: none; }
 
+
+/* ---------- Slate/Obsidian Pill Filters & Soft Badges ---------- */
+.pill-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill-btn {
+  padding: 6px 14px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+  background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.08);
+  color: var(--muted); transition: .2s; cursor: pointer;
+}
+.pill-btn:hover { border-color: rgba(246,196,83,.4); color: var(--text); }
+.pill-btn.active {
+  background: rgba(246, 196, 83, 0.14); color: #fcd34d;
+  border-color: rgba(246, 196, 83, 0.45);
+}
+.badge {
+  padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: .72rem;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: color-mix(in srgb, var(--c) 85%, #fff);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+}
+
+
+/* ---------- 3 KPI Cards di atas Daftar Tugas ---------- */
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-card {
+  padding: 16px 18px; border-radius: 16px;
+  background: rgba(30, 41, 59, 0.72); border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.kpi-card span { font-size: .78rem; color: var(--muted); font-weight: 600; display: block; }
+.kpi-card strong { font-size: 1.55rem; line-height: 1.2; color: var(--text); }
+.kpi-card.ok strong { color: #6ee7b7; }
+.kpi-card.prog strong { color: #fcd34d; }
+.status-toggle {
+  cursor: pointer; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600;
+  border: 1px solid transparent; transition: .2s;
+}
+.status-toggle.done { background: rgba(62,207,142,.12); color: #6ee7b7; border-color: rgba(62,207,142,.25); }
+.status-toggle.prog { background: rgba(246,196,83,.12); color: #fcd34d; border-color: rgba(246,196,83,.25); }
+@media (max-width: 620px) { .kpi-row { grid-template-columns: 1fr; } }
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -738,6 +778,11 @@ input[readonly] { color: var(--gold); }
           <h2>File Tugas <span class="count" id="fileCount">0</span></h2>
         </div>
       </div>
+      <div class="kpi-row" id="kpiRow">
+        <div class="kpi-card"><div><span>Total Tugas</span><strong id="kpiTotal">0</strong></div></div>
+        <div class="kpi-card ok"><div><span>Selesai</span><strong id="kpiDone">0</strong></div></div>
+        <div class="kpi-card prog"><div><span>Dalam Proses</span><strong id="kpiProg">0</strong></div></div>
+      </div>
       <div class="toolbar">
         <label class="search"><span data-icon="search"></span><input type="search" id="qSearch" placeholder="Cari nama file, judul, catatan…" /></label>
         <select id="qCourse"><option value="">Semua mata kuliah</option></select>
@@ -748,6 +793,15 @@ input[readonly] { color: var(--gold); }
           <option value="name">Nama A–Z</option>
           <option value="size">Ukuran terbesar</option>
         </select>
+      </div>
+      <div class="pill-bar" id="pillBar">
+        <button type="button" class="pill-btn active" data-jenis="">Semua</button>
+        <button type="button" class="pill-btn" data-jenis="Tugas">Tugas</button>
+        <button type="button" class="pill-btn" data-jenis="Laporan">Laporan</button>
+        <button type="button" class="pill-btn" data-jenis="Praktikum">Praktikum</button>
+        <button type="button" class="pill-btn" data-jenis="UTS">UTS</button>
+        <button type="button" class="pill-btn" data-jenis="UAS">UAS</button>
+        <button type="button" class="pill-btn" data-jenis="Proyek">Proyek</button>
       </div>
       <div class="file-list" id="fileList"></div>
     </section>
@@ -1106,7 +1160,30 @@ function setNum(sel, v) {
    ========================================================= */
 function renderAll() { renderStats(); renderCourses(); renderCourseSelects(); renderFiles(); updateNamePreview(); }
 
-function renderStats() {
+
+const LS_STATUS = 'arsipTugas.fileStatus';
+const getStatusMap = () => { try { return JSON.parse(localStorage.getItem(LS_STATUS) || '{}'); } catch { return {}; } };
+const getFileStatus = (id) => getStatusMap()[id] || 'Selesai';
+const toggleFileStatus = (id) => {
+  const m = getStatusMap();
+  m[id] = m[id] === 'Dalam Proses' ? 'Selesai' : 'Dalam Proses';
+  localStorage.setItem(LS_STATUS, JSON.stringify(m));
+  renderAll();
+};
+function updateTaskKpis() {
+  const files = state.index.files || [];
+  let done = 0, prog = 0;
+  for (const f of files) {
+    if (getFileStatus(f.id) === 'Dalam Proses') prog++;
+    else done++;
+  }
+  const kt = $('#kpiTotal'), kd = $('#kpiDone'), kp = $('#kpiProg');
+  if (kt) kt.textContent = files.length;
+  if (kd) kd.textContent = done;
+  if (kp) kp.textContent = prog;
+}
+
+function renderStats() { updateTaskKpis();
   const f = state.index.files;
   $('#stFiles').textContent = f.length;
   $('#stCourses').textContent = state.index.courses.length;
@@ -1181,6 +1258,7 @@ function renderFiles() {
         <div class="file-meta">
           <span class="badge">${esc(c?.name || 'Tanpa mata kuliah')}</span>
           ${f.jenis ? `<span class="badge neutral">${esc(f.jenis)}${f.no ? ' ' + esc(f.no) : ''}</span>` : ''}
+          <button type="button" class="status-toggle ${getFileStatus(f.id) === 'Dalam Proses' ? 'prog' : 'done'}" data-act="status" title="Klik untuk ubah status">${getFileStatus(f.id)}</button>
           <span title="${fmtDate(f.uploadedAt)}">${icon('clock').replace('class="i"', 'class="i" style="width:13px;height:13px"')} ${fmtDate(f.uploadedAt)}</span>
         </div>
         ${f.catatan ? `<div class="file-note">“${esc(f.catatan)}”</div>` : ''}
@@ -1506,11 +1584,20 @@ function bind() {
 
   // Arsip
   ['#qSearch', '#qJenis', '#qSort'].forEach((s) => $(s).addEventListener('input', renderFiles));
+  
+  const pb = $("#pillBar");
+  if (pb) pb.onclick = (e) => {
+    const b = e.target.closest(".pill-btn"); if (!b) return;
+    pb.querySelectorAll(".pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+    $("#qJenis").value = b.dataset.jenis || "";
+    renderFiles();
+  };
+
   $('#qCourse').onchange = (e) => { state.filterCourse = e.target.value; renderCourses(); renderFiles(); };
   $('#fileList').onclick = (e) => {
     const a = e.target.closest('[data-act]'); if (!a) return;
     const f = state.index.files.find((x) => x.id === a.closest('.file').dataset.id); if (!f) return;
-    ({ view: previewFile, edit: openFileEdit, dl: downloadFile, del: deleteFile, copy: (x) => navigator.clipboard.writeText(x.name).then(() => toast('Nama file disalin.')) })[a.dataset.act](f);
+    ({ view: previewFile, edit: openFileEdit, status: (x) => toggleFileStatus(x.id), dl: downloadFile, del: deleteFile, copy: (x) => navigator.clipboard.writeText(x.name).then(() => toast('Nama file disalin.')) })[a.dataset.act](f);
   };
 
   // Pengaturan
@@ -1691,4 +1778,3 @@ initAuth();
 </script>
 </body>
 </html>
-
